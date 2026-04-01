@@ -15,6 +15,7 @@ import PricingSection from "@/components/PricingSection";
 import CTASection from "@/components/CTASection";
 import TrustSection from "@/components/TrustSection";
 import BlogSection from "@/components/BlogSection";
+import CaseStudiesSection from "@/components/CaseStudiesSection";
 import FAQSection from "@/components/FAQSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
@@ -33,6 +34,7 @@ export default function Home() {
       <PricingSection />
       <CTASection />
       <TrustSection />
+      <CaseStudiesSection />
       <BlogSection />
       <FAQSection />
       <AboutSection />

@@ -3,7 +3,7 @@
    Company info, team contacts, quick links, trust signals
    ============================================================= */
 
-import { Phone, Mail, MapPin, Zap, ExternalLink } from "lucide-react";
+import { Phone, Mail, MapPin, Zap, Linkedin, Facebook, Instagram, Twitter } from "lucide-react";
 
 const navLinks = [
   { label: "What We Do", href: "#what-we-do" },
@@ -11,6 +11,7 @@ const navLinks = [
   { label: "AI Team", href: "#ai-team" },
   { label: "Web Design", href: "#web-design" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Case Studies", href: "#case-studies" },
   { label: "Blog", href: "#blog" },
   { label: "FAQ", href: "#faq" },
   { label: "About", href: "#about" },
@@ -64,7 +65,7 @@ export default function Footer() {
             </p>
 
             {/* Trust badges */}
-            <div className="space-y-2">
+            <div className="space-y-2 mb-5">
               {[
                 "🇦🇺 Australian Owned & Operated",
                 "🔒 Australian Data Sovereignty",
@@ -73,6 +74,27 @@ export default function Footer() {
                 <div key={badge} className="text-xs text-[#6B7A99] flex items-center gap-2">
                   <span>{badge}</span>
                 </div>
+              ))}
+            </div>
+
+            {/* Social Links */}
+            <div className="flex gap-2">
+              {[
+                { icon: Linkedin, url: "https://linkedin.com/company/taylormade-ai-agency", label: "LinkedIn" },
+                { icon: Facebook, url: "https://facebook.com/taylormadeaiagency", label: "Facebook" },
+                { icon: Instagram, url: "https://instagram.com/taylormadeaiagency", label: "Instagram" },
+                { icon: Twitter, url: "https://twitter.com/taylormadeai", label: "Twitter" },
+              ].map(({ icon: Icon, url, label }) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-lg border border-[#1E2A3D] flex items-center justify-center text-[#6B7A99] hover:text-[#00D4FF] hover:border-[#00D4FF]/30 transition-all"
+                  aria-label={label}
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
               ))}
             </div>
           </div>

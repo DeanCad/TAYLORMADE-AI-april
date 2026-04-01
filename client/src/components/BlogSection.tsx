@@ -4,7 +4,7 @@
    ============================================================= */
 
 import { useEffect, useRef, useState } from "react";
-import { Calendar, Clock, ArrowRight, Search } from "lucide-react";
+import { Calendar, Clock, ArrowRight } from "lucide-react";
 
 const blogPosts = [
   {
@@ -82,7 +82,7 @@ function BlogCard({ post, index }: { post: typeof blogPosts[0]; index: number })
       className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
       style={{ transitionDelay: `${(index % 3) * 0.1}s` }}
     >
-      <div className="card-navy p-6 h-full flex flex-col group hover:border-[#00D4FF]/50 transition-all duration-300">
+      <a href={`/blog/${post.id}`} className="card-navy p-6 h-full flex flex-col group hover:border-[#00D4FF]/50 transition-all duration-300 block">
         {/* Meta */}
         <div className="flex items-center justify-between mb-4 pb-4 border-b border-[#1E2A3D]">
           <div
@@ -113,12 +113,12 @@ function BlogCard({ post, index }: { post: typeof blogPosts[0]; index: number })
             <Calendar className="w-3 h-3" />
             {post.date}
           </div>
-          <button className="inline-flex items-center gap-1 text-xs font-display font-600 text-[#00D4FF] opacity-0 group-hover:opacity-100 transition-opacity">
+          <div className="inline-flex items-center gap-1 text-xs font-display font-600 text-[#00D4FF] opacity-0 group-hover:opacity-100 transition-opacity">
             Read More
             <ArrowRight className="w-3 h-3" />
-          </button>
+          </div>
         </div>
-      </div>
+      </a>
     </div>
   );
 }

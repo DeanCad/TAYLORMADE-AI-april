@@ -12,6 +12,7 @@ const navLinks = [
   { label: "AI Team", href: "#ai-team" },
   { label: "Web Design", href: "#web-design" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Case Studies", href: "#case-studies" },
   { label: "Blog", href: "#blog" },
   { label: "FAQ", href: "#faq" },
   { label: "About", href: "#about" },
@@ -49,9 +50,7 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00D4FF] to-[#0099CC] flex items-center justify-center glow-cyan group-hover:scale-105 transition-transform">
-              <Zap className="w-5 h-5 text-[#080C14]" fill="currentColor" />
-            </div>
+            <img src="/favicon.png" alt="Taylormade AI Agency" className="w-9 h-9 group-hover:scale-105 transition-transform" />
             <div className="flex flex-col leading-none">
               <span className="font-display font-800 text-white text-sm tracking-wide">TAYLORMADE</span>
               <span className="font-mono-brand text-[10px] text-[#00D4FF] tracking-[0.2em]">AI AGENCY</span>

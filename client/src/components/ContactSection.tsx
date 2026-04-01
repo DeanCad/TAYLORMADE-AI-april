@@ -32,10 +32,23 @@ export default function ContactSection() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In production, integrate with email service or CRM
-    setSubmitted(true);
+    try {
+      const response = await fetch("https://formspree.io/f/xyzpqwer", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
+      });
+      if (response.ok) {
+        setSubmitted(true);
+        setForm({ name: "", email: "", phone: "", business: "", interest: "", message: "" });
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+    }
   };
 
   const contactDetails = [
@@ -173,28 +186,30 @@ export default function ContactSection() {
                     <label className="block text-xs font-display font-600 text-[#6B7A99] mb-1.5 uppercase tracking-wider">
                       Your Name *
                     </label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder="John Smith"
-                      className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
-                    />
+              <input
+                type="text"
+                name="name"
+                required
+                value={form.name}
+                onChange={handleChange}
+                placeholder="John Smith"
+                className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
+                disabled={submitted}
+              />
                   </div>
                   <div>
                     <label className="block text-xs font-display font-600 text-[#6B7A99] mb-1.5 uppercase tracking-wider">
                       Phone Number
                     </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={form.phone}
-                      onChange={handleChange}
-                      placeholder="04XX XXX XXX"
-                      className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
-                    />
+              <input
+                type="tel"
+                name="phone"
+                value={form.phone}
+                onChange={handleChange}
+                placeholder="04XX XXX XXX"
+                className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
+                disabled={submitted}
+              />
                   </div>
                 </div>
 
@@ -208,9 +223,10 @@ export default function ContactSection() {
                     required
                     value={form.email}
                     onChange={handleChange}
-                    placeholder="john@yourbusiness.com.au"
-                    className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
-                  />
+                  placeholder="john@yourbusiness.com.au"
+                className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
+                disabled={submitted}
+              />
                 </div>
 
                 <div>
@@ -223,8 +239,9 @@ export default function ContactSection() {
                     value={form.business}
                     onChange={handleChange}
                     placeholder="Your Business Pty Ltd"
-                    className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
-                  />
+                className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
+                disabled={submitted}
+              />
                 </div>
 
                 <div>
@@ -235,9 +252,10 @@ export default function ContactSection() {
                     name="interest"
                     value={form.interest}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
-                  >
-                    <option value="" className="text-[#3D4F6B]">Select a service...</option>
+                  className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all"
+                  disabled={submitted}
+                >
+                  <option value="" className="text-[#3D4F6B]">Select a service...</option>
                     <option value="ai-receptionist">AI Receptionist (Voice Agent)</option>
                     <option value="ai-chat">AI Chat Agent</option>
                     <option value="ai-bundle">AI Voice + Chat Bundle</option>
@@ -258,11 +276,12 @@ export default function ContactSection() {
                     onChange={handleChange}
                     rows={4}
                     placeholder="What does your business do? What challenges are you facing? What would you like to improve?"
-                    className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all resize-none"
-                  />
+                className="w-full px-4 py-3 rounded-lg bg-[#080C14] border border-[#1E2A3D] text-white placeholder-[#3D4F6B] text-sm focus:outline-none focus:border-[#00D4FF]/50 focus:ring-1 focus:ring-[#00D4FF]/20 transition-all resize-none"
+                disabled={submitted}
+              />
                 </div>
 
-                <button type="submit" className="btn-cyan w-full inline-flex items-center justify-center gap-2 py-3.5">
+                <button type="submit" disabled={submitted} className="btn-cyan w-full inline-flex items-center justify-center gap-2 py-3.5 disabled:opacity-50 disabled:cursor-not-allowed">
                   <Send className="w-4 h-4" />
                   Send Message
                 </button>
