@@ -20,6 +20,8 @@ import CaseStudiesSection from "@/components/CaseStudiesSection";
 import FAQSection from "@/components/FAQSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
+import ComparisonSection from "@/components/ComparisonSection";
+import LiveChatWidget from "@/components/LiveChatWidget";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -34,6 +36,7 @@ export default function Home() {
       <AITeamSection />
       <WebDesignSection />
       <PricingSection />
+      <ComparisonSection />
       <CTASection />
       <TrustSection />
       <CaseStudiesSection />
@@ -42,6 +45,7 @@ export default function Home() {
       <AboutSection />
       <ContactSection />
       <Footer />
+      <LiveChatWidget />
     </div>
   );
 }
