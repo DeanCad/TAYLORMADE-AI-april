@@ -9,7 +9,7 @@
  */
 export const trackPageView = (pagePath: string, pageTitle: string) => {
   if (typeof window !== "undefined" && window.gtag) {
-    window.gtag("config", "G-XXXXXXXXXX", {
+    window.gtag("config", "G-LTVW2K4KSE", {
       page_path: pagePath,
       page_title: pageTitle,
     });
