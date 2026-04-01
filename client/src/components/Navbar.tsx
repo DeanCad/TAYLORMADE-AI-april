@@ -61,7 +61,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-0.5">
             {navLinks.slice(0, 5).map((link) => (
               <button
-                key={link.href}
+                key={`desktop-nav-${link.href}`}
                 onClick={() => handleNavClick(link.href)}
                 className="px-3 py-2 text-sm font-display font-500 text-[#B0BDD0] hover:text-[#00D4FF] transition-colors duration-200 relative group"
               >
@@ -72,7 +72,7 @@ export default function Navbar() {
             <div className="h-6 w-px bg-[#1E2A3D] mx-1" />
             {navLinks.slice(5).map((link) => (
               <button
-                key={link.href}
+                key={`desktop-nav-secondary-${link.href}`}
                 onClick={() => handleNavClick(link.href)}
                 className="px-3 py-2 text-sm font-display font-500 text-[#B0BDD0] hover:text-[#00D4FF] transition-colors duration-200 relative group"
               >
@@ -105,16 +105,15 @@ export default function Navbar() {
         <div className="lg:hidden bg-[#080C14]/98 backdrop-blur-md border-t border-[#00D4FF]/10">
           <div className="px-4 py-4 space-y-1">
             {navLinks.map((link, i) => (
-              <>
+              <div key={`mobile-nav-${link.href}`}>
                 <button
-                  key={link.href}
                   onClick={() => handleNavClick(link.href)}
                   className="block w-full text-left px-4 py-3 text-sm font-display font-500 text-[#B0BDD0] hover:text-[#00D4FF] hover:bg-[#0F1829] rounded-lg transition-all duration-200"
                 >
                   {link.label}
                 </button>
                 {i === 4 && <div className="h-px bg-[#1E2A3D] my-2" />}
-              </>
+              </div>
             ))}
             <div className="pt-3">
               <a href="tel:0414905553" className="btn-cyan block text-center text-sm">
