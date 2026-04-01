@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play, Pause, Volume2 } from "lucide-react";
+import { trackVoiceDemoPlay } from "@/hooks/useAnalytics";
 
 const voiceDemos = [
   {
@@ -48,6 +49,7 @@ function VoiceCard({ demo }: { demo: typeof voiceDemos[0] }) {
         audioRef.current.pause();
       } else {
         audioRef.current.play();
+        trackVoiceDemoPlay(demo.name);
       }
       setIsPlaying(!isPlaying);
     }

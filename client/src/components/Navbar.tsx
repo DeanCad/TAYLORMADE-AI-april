@@ -5,6 +5,7 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, Zap } from "lucide-react";
+import { trackCTAClick } from "@/hooks/useAnalytics";
 
 const navLinks = [
   { label: "What We Do", href: "#what-we-do" },
@@ -84,7 +85,7 @@ export default function Navbar() {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-3">
-            <a href="tel:0414905553" className="btn-cyan text-sm py-2.5 px-5">
+            <a href="tel:0414905553" className="btn-cyan text-sm py-2.5 px-5" onClick={() => trackCTAClick("call_dean_navbar")}>
               Call Us Now
             </a>
           </div>

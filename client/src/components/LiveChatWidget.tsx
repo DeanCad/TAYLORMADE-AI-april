@@ -5,6 +5,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Phone, Mail } from "lucide-react";
+import { trackChatWidgetInteraction } from "@/hooks/useAnalytics";
 
 export default function LiveChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,6 +29,7 @@ export default function LiveChatWidget() {
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
     if (!message.trim()) return;
+    trackChatWidgetInteraction("message_sent");
 
     // Add user message
     setMessages((prev) => [...prev, { type: "user", text: message }]);
@@ -45,6 +47,11 @@ export default function LiveChatWidget() {
       const randomResponse = responses[Math.floor(Math.random() * responses.length)];
       setMessages((prev) => [...prev, { type: "bot", text: randomResponse }]);
     }, 500);
+  };
+
+  const handleToggle = () => {
+    setIsOpen(!isOpen);
+    trackChatWidgetInteraction(isOpen ? "close" : "open");
   };
 
   return (
@@ -135,7 +142,7 @@ export default function LiveChatWidget() {
 
       {/* Floating Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleToggle}
         className="fixed bottom-4 right-4 w-14 h-14 rounded-full bg-gradient-to-br from-[#00D4FF] to-[#0099CC] text-[#080C14] flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all z-40 glow-cyan"
       >
         {isOpen ? (

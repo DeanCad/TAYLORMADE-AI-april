@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Phone, Shield, Star } from "lucide-react";
+import { trackCTAClick } from "@/hooks/useAnalytics";
 
 const HERO_BG = "https://d2xsxph8kpxj0f.cloudfront.net/310519663503117367/TsVExGa2vF37ogbjeBYWyC/hero-bg-DZpHffawfKGcKx76kYEVUK.webp";
 
@@ -124,12 +125,15 @@ export default function HeroSection() {
             className={`flex flex-col sm:flex-row gap-4 mb-16 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
             style={{ transitionDelay: "0.6s" }}
           >
-            <a href="tel:0414905553" className="btn-cyan inline-flex items-center justify-center gap-2 text-base pulse-glow">
+            <a href="tel:0414905553" className="btn-cyan inline-flex items-center justify-center gap-2 text-base pulse-glow" onClick={() => trackCTAClick("call_dean_hero")}>
               <Phone className="w-4 h-4" />
               Call Dean: 0414 905 553
             </a>
             <button
-              onClick={() => handleNavClick("#what-we-do")}
+              onClick={() => {
+                trackCTAClick("explore_services_hero");
+                handleNavClick("#what-we-do");
+              }}
               className="btn-outline-cyan inline-flex items-center justify-center gap-2 text-base"
             >
               Explore Our Services

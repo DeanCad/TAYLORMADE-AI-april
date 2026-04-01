@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { trackFormSubmit } from "@/hooks/useAnalytics";
 
 export default function ContactSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -34,6 +35,7 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    trackFormSubmit("contact_form");
     try {
       const response = await fetch("https://formspree.io/f/xyzpqwer", {
         method: "POST",
