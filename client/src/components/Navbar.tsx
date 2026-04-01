@@ -12,6 +12,8 @@ const navLinks = [
   { label: "AI Team", href: "#ai-team" },
   { label: "Web Design", href: "#web-design" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Blog", href: "#blog" },
+  { label: "FAQ", href: "#faq" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -57,8 +59,19 @@ export default function Navbar() {
           </button>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
+          <div className="hidden lg:flex items-center gap-0.5">
+            {navLinks.slice(0, 5).map((link) => (
+              <button
+                key={link.href}
+                onClick={() => handleNavClick(link.href)}
+                className="px-3 py-2 text-sm font-display font-500 text-[#B0BDD0] hover:text-[#00D4FF] transition-colors duration-200 relative group"
+              >
+                {link.label}
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-[#00D4FF] group-hover:w-4/5 transition-all duration-300 rounded-full" />
+              </button>
+            ))}
+            <div className="h-6 w-px bg-[#1E2A3D] mx-1" />
+            {navLinks.slice(5).map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
@@ -92,14 +105,17 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden bg-[#080C14]/98 backdrop-blur-md border-t border-[#00D4FF]/10">
           <div className="px-4 py-4 space-y-1">
-            {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => handleNavClick(link.href)}
-                className="block w-full text-left px-4 py-3 text-sm font-display font-500 text-[#B0BDD0] hover:text-[#00D4FF] hover:bg-[#0F1829] rounded-lg transition-all duration-200"
-              >
-                {link.label}
-              </button>
+            {navLinks.map((link, i) => (
+              <>
+                <button
+                  key={link.href}
+                  onClick={() => handleNavClick(link.href)}
+                  className="block w-full text-left px-4 py-3 text-sm font-display font-500 text-[#B0BDD0] hover:text-[#00D4FF] hover:bg-[#0F1829] rounded-lg transition-all duration-200"
+                >
+                  {link.label}
+                </button>
+                {i === 4 && <div className="h-px bg-[#1E2A3D] my-2" />}
+              </>
             ))}
             <div className="pt-3">
               <a href="tel:0414905553" className="btn-cyan block text-center text-sm">

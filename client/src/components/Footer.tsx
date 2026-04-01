@@ -8,10 +8,12 @@ import { Phone, Mail, MapPin, Zap, ExternalLink } from "lucide-react";
 const navLinks = [
   { label: "What We Do", href: "#what-we-do" },
   { label: "AI Agents", href: "#ai-agents" },
-  { label: "Meet the AI Team", href: "#ai-team" },
+  { label: "AI Team", href: "#ai-team" },
   { label: "Web Design", href: "#web-design" },
   { label: "Pricing", href: "#pricing" },
-  { label: "About Us", href: "#about" },
+  { label: "Blog", href: "#blog" },
+  { label: "FAQ", href: "#faq" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
