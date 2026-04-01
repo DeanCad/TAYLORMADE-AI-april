@@ -37,7 +37,7 @@ export default function ContactSection() {
     e.preventDefault();
     trackFormSubmit("contact_form");
     try {
-      const response = await fetch("https://formspree.io/f/xyzpqwer", {
+      const response = await fetch("https://formspree.io/f/xvzvqdwy", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
