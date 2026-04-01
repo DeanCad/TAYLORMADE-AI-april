@@ -9,6 +9,7 @@ import HeroSection from "@/components/HeroSection";
 import TechBanner from "@/components/TechBanner";
 import WhatWeDo from "@/components/WhatWeDo";
 import AIAgentsSection from "@/components/AIAgentsSection";
+import VoiceDemosSection from "@/components/VoiceDemosSection";
 import AITeamSection from "@/components/AITeamSection";
 import WebDesignSection from "@/components/WebDesignSection";
 import PricingSection from "@/components/PricingSection";
@@ -29,6 +30,7 @@ export default function Home() {
       <TechBanner />
       <WhatWeDo />
       <AIAgentsSection />
+      <VoiceDemosSection />
       <AITeamSection />
       <WebDesignSection />
       <PricingSection />
